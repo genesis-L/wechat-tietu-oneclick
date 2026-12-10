@@ -1,28 +1,35 @@
 examples:
-  - id: wechat-tietu-draft-api
+  - id: wechat-tietu-oneclick
     title:
-      zh: 用官方接口把图存成公众号贴图草稿
-      en: File images into a WeChat image-post draft via the official API
+      zh: 微信贴图一键生成发布草稿
+      en: One-click WeChat image-post draft
     description:
-      zh: 不开浏览器、不用扫码，用微信官方接口把本地图片存成公众号「图片消息」草稿并回读核验
-      en: Use the official WeChat API (no browser, no QR login) to create an image-post draft from local images and verify it
+      zh: 一句话生成小红书笔记和配图，并通过微信官方接口存进公众号「图片消息」草稿箱
+      en: Produce a Xiaohongshu post and its images, then file them into a WeChat image-post draft via the official API
     prompt:
       zh: |-
-        用官方 API 把这些图做成微信公众号贴图草稿：
+        写一篇关于{{主题}}的小红书笔记，配 {{N}} 张图，风格{{风格要求}}，并存进微信公众号贴图草稿箱。
 
-        图片：{{图片路径列表}}
-        标题：{{文章标题}}
-        描述：{{文章描述}}
+        流程：
+        1. 先给 5 个标题候选（标注钩子类型），写正文（300–800 字）与分层标签
+        2. 用 minimax_image.py 出无文字底图（多张要 --ref-type character 保持人物一致）
+        3. 用 render_poster.py 本地排版中文，输出 1120×1504
+        4. 逐张 read_image 目视验收：中文无错字、没截断、没压脸
+        5. mp_draft_api.py --mode token 验密钥与 IP 白名单 → --mode batchget 看现状
+        6. mp_draft_api.py --mode draft 建 newspic 草稿，用 draft/get 回读核验
 
-        先跑 --mode token 验密钥与 IP 白名单，再 --mode batchget 看现状，然后建草稿。
-        只存草稿，不发表。存完用 draft/get 回读核验标题、图片数和文章类型，把 media_id 报给我。
+        只存草稿，绝不发表。最后把笔记、图路径、media_id 和核验结果一起报给我，并说明「已存草稿，未发表」。
       en: |-
-        Turn these images into a WeChat Official Account image-post draft via the official API:
+        Write a Xiaohongshu post about {{topic}} with {{N}} images in {{style}}, then file them as a WeChat
+        Official Account image-post draft.
 
-        Images: {{list of image paths}}
-        Title: {{post title}}
-        Description: {{post description}}
+        Steps:
+        1. Give 5 title candidates (labelled by hook type), then a 300–800 word body and layered hashtags
+        2. Generate text-free backgrounds with minimax_image.py (use --ref-type character to keep one person consistent)
+        3. Typeset the Chinese locally with render_poster.py at 1120×1504
+        4. Inspect every image with read_image: no wrong characters, no clipping, no text over the face
+        5. mp_draft_api.py --mode token to verify credentials and the IP whitelist, then --mode batchget
+        6. mp_draft_api.py --mode draft to create the newspic draft, then verify with draft/get
 
-        First run --mode token to verify credentials and the IP whitelist, then --mode batchget to inspect
-        existing drafts, then create the draft. Save as draft only, never publish. Afterwards read the draft
-        back and verify title, image count and post type, then report the media_id back to me.
+        Draft only — never publish. Report the post, the image paths, the media_id and the verification result,
+        and state that the draft was saved and not published.
