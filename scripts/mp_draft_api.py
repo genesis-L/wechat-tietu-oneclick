@@ -161,7 +161,7 @@ def get_draft(token, media_id):
     q = urllib.parse.urlencode({"access_token": token})
     data = json.dumps({"media_id": media_id}).encode("utf-8")
     return _call(
-        "%s/draft/get?%s" % (API, token),
+        "%s/draft/get?%s" % (API, q),
         data=data,
         headers={"Content-Type": "application/json"},
     )
@@ -171,7 +171,7 @@ def batchget(token, offset=0, count=10):
     q = urllib.parse.urlencode({"access_token": token})
     data = json.dumps({"offset": offset, "count": count, "no_content": 1}).encode("utf-8")
     j = _call(
-        "%s/draft/batchget?%s" % (API, token),
+        "%s/draft/batchget?%s" % (API, q),
         data=data,
         headers={"Content-Type": "application/json"},
     )
