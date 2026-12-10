@@ -1,0 +1,28 @@
+examples:
+  - id: wechat-tietu-draft-api
+    title:
+      zh: 用官方接口把图存成公众号贴图草稿
+      en: File images into a WeChat image-post draft via the official API
+    description:
+      zh: 不开浏览器、不用扫码，用微信官方接口把本地图片存成公众号「图片消息」草稿并回读核验
+      en: Use the official WeChat API (no browser, no QR login) to create an image-post draft from local images and verify it
+    prompt:
+      zh: |-
+        用官方 API 把这些图做成微信公众号贴图草稿：
+
+        图片：{{图片路径列表}}
+        标题：{{文章标题}}
+        描述：{{文章描述}}
+
+        先跑 --mode token 验密钥与 IP 白名单，再 --mode batchget 看现状，然后建草稿。
+        只存草稿，不发表。存完用 draft/get 回读核验标题、图片数和文章类型，把 media_id 报给我。
+      en: |-
+        Turn these images into a WeChat Official Account image-post draft via the official API:
+
+        Images: {{list of image paths}}
+        Title: {{post title}}
+        Description: {{post description}}
+
+        First run --mode token to verify credentials and the IP whitelist, then --mode batchget to inspect
+        existing drafts, then create the draft. Save as draft only, never publish. Afterwards read the draft
+        back and verify title, image count and post type, then report the media_id back to me.
